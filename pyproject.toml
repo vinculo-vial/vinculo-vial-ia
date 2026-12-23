@@ -13,7 +13,7 @@ dependencies = [
     "pydantic>=2.8,<3",
     "pydantic-settings>=2.4,<3",
     "pyhpke>=0.6,<0.7",
-    "rapidfuzz>=3.9,<4",
+    "rapidfuzz>=3.9,<5",
 ]
 
 [project.optional-dependencies]
