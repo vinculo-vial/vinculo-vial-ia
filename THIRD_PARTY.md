@@ -1,8 +1,9 @@
 # Componentes y datos de terceros
 
-Licencias, papers y atribuciones de todo lo que usa `vinculo-vial-ia`. Los pesos y los datasets
-nunca están en este repositorio ni en la imagen: los pesos se montan desde `MODELS_DIR` y se
-verifican contra [models/manifest.json](models/manifest.json).
+Licencias, papers y atribuciones de todo lo que usa `vinculo-vial-ia`. Los pesos no están en git: se distribuyen en el
+release `models-v1` de este repositorio (con `LICENSE-Apache-2.0.txt` y `NOTICE.txt`) y van dentro de la imagen de Docker
+(ver [Dockerfile](Dockerfile)); se cargan desde `MODELS_DIR` y se verifican contra
+[models/manifest.json](models/manifest.json). Los datasets nunca se distribuyen.
 
 **Criterio del proyecto (16/11/2026).** El producto final solo usa componentes y datos con camino comercial, también
 para elegir modelos y calibrar umbrales. Lo único que puede faltar es pagar licencias. Lo que no cumple el criterio
@@ -40,7 +41,7 @@ Notas:
 - **Detector (`rfdetr_openimages_v2`, el activo desde el 14/11/2026):** RF-DETR Small ajustado con un subconjunto de
   Open Images V7 (autos, camiones, vans, colectivos, patentes y confusoras), sin datos de COCO ni de otras fuentes, con
   [tools/training/detector_v2/](tools/training/detector_v2/README.md). v1 (`rfdetr_openimages`) queda como respaldo. Los
-  pesos son propios y no se redistribuyen con el repositorio.
+  pesos no están en git: se distribuyen en el release `models-v1` y dentro de la imagen de Docker.
 - **Segmentador:** pesos de RF-DETR-Seg Small entrenados con COCO que publica Roboflow
   (`https://storage.googleapis.com/rfdetr/rf-detr-seg-s-ft.pth`), convertidos a ONNX sin modificar con
   [tools/export/rfdetr_seg.py](tools/export/rfdetr_seg.py). Solo se aceptan los tamaños Small y Medium. Entra a la
@@ -49,7 +50,7 @@ Notas:
   (<https://huggingface.co/facebook/dinov2-small>). `dinov2_vits14` es ese modelo convertido a ONNX sin modificar
   ([tools/export/dinov2.py](tools/export/dinov2.py)); `dinov2_vits14_reid_v2` es el ajustado con los 2.009 autos de
   3DRealCar ([tools/training/reid/](tools/training/reid/README.md)). El umbral de re-ID (`REID_T`) sale solo de 3DRealCar. Los
-  pesos ajustados no se redistribuyen.
+  pesos ajustados no están en git: se distribuyen en el release `models-v1` y dentro de la imagen de Docker.
 - **PARSeq (verificado el 16/11/2026):** los pesos son `pytorch_model.bin` de <https://huggingface.co/baudm/parseq-small>
   (revisión `a1526c3d63740e460153987f9aaf6b86aa199dc1`; la ficha declara `license: apache-2.0`), con SHA-256
   `bb5792a68e367476abca029cbf8699abc805f3d3dc7e57aae45c8ec4f7b7cd00`. Ese archivo es **byte a byte** el `parseq-bb5792a6.pt` de
